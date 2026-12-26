@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TV view</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+#box{position:fixed;outline:3px solid #30363d;display:none}
+#box video{width:100%;height:100%;display:block}
+#lbl{position:absolute;left:8px;top:6px;color:#fff;font:14px "LG Smart UI",Arial,sans-serif;text-shadow:0 1px 3px #000}
+</style></head>
+<body><div id="box"><video id="v" autoplay></video><div id="lbl"></div></div>
+<script>
+// Floating TV window for Browser Plus. Websites can't open live TV / HDMI, but this local page can.
+// The browser launches it with {src, ch, x, y, w, h, label}; launching again with new params updates it.
+var v = document.getElementById('v'), box = document.getElementById('box'), lbl = document.getElementById('lbl');
+var curSrc = null, wantCh = null;
+function luna(uri, p, cb) { try { var b = new PalmServiceBridge(); b.onservicecallback = function (r) { try { r = JSON.parse(r); } catch (e) { r = {}; } if (cb) cb(r); }; b.call(uri, JSON.stringify(p || {})); } catch (e) { if (cb) cb({}); } }
+function tune() { if (wantCh && v.mediaId) luna('luna://com.webos.service.utp.broadcast/changeChannel', { broadcastId: v.mediaId, channelId: wantCh }); }
+v.addEventListener('loadedmetadata', tune);
+function apply(p) {
+  if (!p) return;
+  if (p.close) { stop(); window.close(); return; }
+  if (!p.src) return;
+  // position comes as fractions of the screen (the browser and this window use different pixel scales)
+  box.style.left = (p.fx || 0) * 100 + '%'; box.style.top = (p.fy || 0) * 100 + '%';
+  box.style.width = (p.fw || 0.35) * 100 + '%'; box.style.height = (p.fh || 0.35) * 100 + '%';
+  box.style.display = 'block';
+  lbl.textContent = p.label || '';
+  wantCh = p.ch || null;
+  if (p.src !== curSrc) {
+    stop(); curSrc = p.src;
+    var s = document.createElement('source');
+    s.setAttribute('src', p.src);
+    s.setAttribute('type', p.src.indexOf('tv://') === 0 ? 'service/webos-broadcast' : 'service/webos-external');
+    v.appendChild(s); v.load(); v.play();
+  } else tune();
+}
+function stop() { try { v.pause(); v.innerHTML = ''; v.removeAttribute('src'); v.load(); } catch (e) {} curSrc = null; }
+// This window only shows the picture: it must never take the pointer or the remote's buttons.
+var relT = 0;
+function release() {
+  if (Date.now() - relT < 1000) return;
+  relT = Date.now();
+  try { webOSSystem.window.setInputRegion([]); } catch (e) {}          // pointer goes through to the browser
+  try { webOSSystem.focusOwner(); } catch (e) {}                       // remote buttons go to the browser (window-group owner)
+}
+function params() { try { return JSON.parse(PalmSystem.launchParams || '{}'); } catch (e) { return {}; } }
+apply(params()); release();
+document.addEventListener('webOSRelaunch', function (e) { apply(e.detail || params()); release(); });
+['keydown', 'mousemove', 'pointerdown', 'focus'].forEach(function (t) { window.addEventListener(t, function () { release(); }, true); });
+window.addEventListener('pagehide', stop);
+// Never outlive the browser: if it is closed (Back-exit, crash, closed from the TV), stop the picture and quit,
+// so the tuner / HDMI input, decoders and memory are given back to the TV.
+function browserGone(cb) {
+  luna('luna://com.webos.applicationManager/running', {}, function (r) {
+    if (r && r.running) return cb(!r.running.some(function (a) { return a.id === 'com.homebrew.browser'; }));
+    luna('luna://org.webosbrew.hbchannel.service/exec', { command: "luna-send -n 1 luna://com.webos.applicationManager/running '{}'" }, function (x) {
+      var o; try { o = JSON.parse(x.stdoutString || '{}'); } catch (e) { o = {}; }
+      cb(o.running ? !o.running.some(function (a) { return a.id === 'com.homebrew.browser'; }) : false);
+    });
+  });
+}
+setInterval(function () { browserGone(function (gone) { if (gone) { stop(); window.close(); } }); }, 4000);
+document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "id": "com.homebrew.browser",
+  "version": "1.10.7",
+  "type": "web",
+  "title": "Browser Plus",
+  "appDescription": "Web browser for rooted LG TVs with ad blocker, tabs, copy/paste, shared bookmarks and a floating TV view. Created by aning with Claude.",
+  "iconUri": "https://raw.githubusercontent.com/aningako/browser-webos/main/app/com.homebrew.browser/largeIcon.png",
+  "sourceUrl": "https://github.com/aningako/browser-webos",
+  "rootRequired": true,
+  "ipkUrl": "https://github.com/aningako/browser-webos/releases/download/v1.10.7/com.homebrew.browser_1.10.7_all.ipk",
+  "ipkHash": {
+    "sha256": "f5de07397de25651d33ad82193418310210e24c8c6241bed37eb1b667d4dbb3f"
+  },
+  "ipkSize": 51248
+}

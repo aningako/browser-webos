@@ -1,0 +1,29 @@
+{
+  "id": "com.homebrew.browser",
+  "version": "1.10.7",
+  "vendor": "aning, with the help of Claude",
+  "type": "web",
+  "main": "index.html",
+  "title": "Browser Plus",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0d1117",
+  "iconColor": "#0d1117",
+  "disableBackHistoryAPI": true,
+  "disallowScrollingInMainFrame": false,
+  "handlesRelaunch": true,
+  "inspectable": true,
+  "windowGroup": {
+    "name": "com.homebrew.browser",
+    "owner": true,
+    "ownerInfo": {
+      "allowAnonymous": false,
+      "layers": [
+        {
+          "name": "tvLayer",
+          "z": 10
+        }
+      ]
+    }
+  }
+}

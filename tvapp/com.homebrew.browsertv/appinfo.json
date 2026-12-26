@@ -1,0 +1,23 @@
+{
+  "id": "com.homebrew.browsertv",
+  "version": "1.0.5",
+  "vendor": "aning, with the help of Claude",
+  "type": "web",
+  "main": "index.html",
+  "title": "Browser Plus TV view",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "transparent": true,
+  "visible": false,
+  "handlesRelaunch": true,
+  "spinnerOnLaunch": false,
+  "noSplashOnLaunch": true,
+  "inspectable": true,
+  "windowGroup": {
+    "name": "com.homebrew.browser",
+    "owner": false,
+    "clientInfo": {
+      "layer": "tvLayer"
+    }
+  }
+}

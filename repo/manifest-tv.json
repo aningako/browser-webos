@@ -1,0 +1,15 @@
+{
+  "id": "com.homebrew.browsertv",
+  "version": "1.0.5",
+  "type": "web",
+  "title": "Browser Plus TV view",
+  "appDescription": "Add-on for Browser Plus: the floating live TV / HDMI window. Has no icon of its own on the home screen. Created by aning with Claude.",
+  "iconUri": "https://raw.githubusercontent.com/aningako/browser-webos/main/tvapp/com.homebrew.browsertv/largeIcon.png",
+  "sourceUrl": "https://github.com/aningako/browser-webos",
+  "rootRequired": true,
+  "ipkUrl": "https://github.com/aningako/browser-webos/releases/download/v1.10.7/com.homebrew.browsertv_1.0.5_all.ipk",
+  "ipkHash": {
+    "sha256": "06ab149032a33312779f0e48be2546dedd54d7be4bd4371ca043c61db71b677a"
+  },
+  "ipkSize": 19930
+}
