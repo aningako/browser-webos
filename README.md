@@ -6,9 +6,14 @@ A web browser for **rooted** LG webOS TVs with a built-in ad blocker, a floating
 
 ![Start screen](docs/screenshots/start.png)
 
-<p><img src="docs/screenshots/menu.png" width="49%" alt="Menu"> <img src="docs/screenshots/panic.png" width="49%" alt="Panic screen"></p>
+**On the TV** (LG 50UR7550): address bar and keyboard
 
-(Screenshots are from a desktop test; the TV uses LG's own font.)
+![Address bar on the TV](docs/screenshots/tv-address-bar.png)
+
+<p><img src="docs/screenshots/menu.png" width="49%" alt="Menu"> <img src="docs/screenshots/settings.png" width="49%" alt="Settings"></p>
+<p><img src="docs/screenshots/help.png" width="49%" alt="Help"> <img src="docs/screenshots/panic.png" width="49%" alt="Panic screen"></p>
+
+(The other screenshots are from a desktop test; the TV uses LG's own font.)
 
 ## What it does
 
